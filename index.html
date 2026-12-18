@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suman Roy – Data Analyst Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Suman Roy, a final-year B.Tech Computer Science student and aspiring data analyst. Shows education, internships, skills, projects and a contact form. Dark, modern look with a data-table styled profile card. Similar to a developer or analyst resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1523;--panel:#161e31;--line:#26314b;--text:#e6eaf4;--muted:#93a0bd;
+  --accent:#7dd3fc;--warm:#f5b461;--todo:#f5b461;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"]{
+  --bg:#f5f7fb;--panel:#ffffff;--line:#d9e0ee;--text:#18213a;--muted:#5a6785;
+  --accent:#0b6fa4;--warm:#a8650a;--todo:#a8650a;color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding:56px 0 8px}
+h2{font-size:clamp(26px,5vw,34px);margin-bottom:24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;height:56px}
+nav .links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);padding:8px 10px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav a:hover{color:var(--text);background:var(--panel);text-decoration:none}
+#theme{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;width:38px;height:38px;font-size:16px;cursor:pointer}
+
+/* hero */
+.hero{padding:48px 0 16px;display:grid;gap:32px}
+.hero h1{font-size:clamp(40px,10vw,68px);font-weight:700;letter-spacing:-.02em}
+.hero .role{font-size:clamp(18px,3.6vw,22px);color:var(--muted);margin:14px 0 0;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:500;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn.main{background:var(--accent);color:#07131f;border-color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.df{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+.df .cap{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.df dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.df dt,.df dd{margin:0;padding:9px 16px;border-bottom:1px solid var(--line)}
+.df dt{color:var(--accent);padding-right:24px}
+.df dl>:nth-last-child(-n+2){border-bottom:0}
+@media(min-width:760px){.hero{grid-template-columns:1.2fr 1fr;align-items:center}}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0 0 0 24px;list-style:none;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 30px}
+.tl li::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl li.now::before{background:var(--accent)}
+.tl h3{font-size:20px}
+.tl .org{color:var(--text);margin:2px 0}
+.tl .when{color:var(--muted);font-size:13.5px}
+.tl ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.tl ul li{padding:0 0 4px}
+.tl ul li::before{display:none}
+.todo{color:var(--todo)}
+
+/* skills */
+.skills{display:grid;gap:18px}
+.skills h3{font-size:17px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:14px}
+@media(min-width:760px){.skills{grid-template-columns:1fr 1fr}}
+
+/* projects */
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;color:var(--accent)}
+.card.feat{border-color:var(--accent)}
+.card a.lnk{display:inline-block;margin-top:14px;font-size:14.5px}
+.card.empty{border-style:dashed}
+
+/* contact */
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:6px;font-size:14.5px;color:var(--muted)}
+input,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+button.btn{cursor:pointer;font:inherit;font-weight:500;justify-self:start}
+.note{color:var(--muted);font-size:14px;margin-top:4px}
+.social{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+footer{padding:48px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="links">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between dark and light theme">◐</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="about">
+    <div>
+      <h1>Suman Roy</h1>
+      <p class="role">Aspiring data analyst. I turn raw CSVs into clear answers, and I can build the Python and web tools around them.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact">Get in touch</a>
+        <a class="btn" href="https://drive.google.com/file/d/1B7maAI4CKFTb8JbYxvYF85kdbrGzDfPo/view?usp=drive_link" id="resume" target="_blank" rel="noopener">View resume</a>
+      </div>
+    </div>
+    <div class="df mono" role="group" aria-label="Quick facts">
+      <div class="cap">suman.describe()</div>
+      <dl>
+        <dt>degree</dt><dd>B.Tech, Computer Science</dd>
+        <dt>graduated</dt><dd>2026</dd>
+        <dt>cgpa</dt><dd>7.3</dd>
+        <dt>focus</dt><dd>Data analysis, Python</dd>
+        <dt>based_in</dt><dd>West Bengal, India</dd>
+        <dt>status</dt><dd>Open to entry-level roles</dd>
+      </dl>
+    </div>
+  </header>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ol class="tl">
+      <li>
+        <h3>B.Tech in Computer Science</h3>
+        <div class="when mono">2022 to 2026 · CGPA 7.3</div>
+        <ul><li>Coursework: data structures and algorithms, DBMS, software design, computer networks, cloud computing.</li></ul>
+      </li>
+      <li>
+        <h3>Higher Secondary (Class 12)</h3>
+        <div class="when mono">2022 · 91.4%</div>
+      </li>
+      <li>
+        <h3>Secondary (Class 10)</h3>
+        <div class="when mono">2020 · 87.85%</div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li class="now">
+        <h3>Data Analyst, AI and Analytics (Intern)</h3>
+        <div class="org">Digital Hashtag, Kolkata (hybrid)</div>
+        <div class="when mono">Aug 2026 to present</div>
+        <ul>
+          <li>Cleaned and analyzed 5,000+ records using Pandas and Excel, reducing data errors by 30% and identifying 5 key trends.</li>
+          <li>Worked with Excel, Power BI, PowerPoint, scikit-learn and NumPy across data visualization, exploratory data analysis, statistical analysis and machine learning.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Web Development Intern</h3>
+        <div class="org">Codsoft</div>
+        <div class="when mono">May 2025 to Jun 2025</div>
+        <ul>
+          <li>Built a landing page, an interactive calculator and a personal portfolio with HTML, CSS and JavaScript.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Data analysis</h3><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Exploratory data analysis</span><span class="chip">Data cleaning</span><span class="chip">Data visualization</span><span class="chip">Statistical analysis</span><span class="chip">scikit-learn</span><span class="chip">Machine learning</span><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">PowerPoint</span></div></div>
+      <div><h3>Backend and data stores</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">Docker Compose</span></div></div>
+      <div><h3>Web</h3><div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Firebase</span><span class="chip">HTML, CSS, JavaScript</span></div></div>
+      <div><h3>AI integration</h3><div class="chips"><span class="chip">Anthropic API</span><span class="chip">LLM chat apps</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card feat">
+        <h3>Automated EDA system</h3>
+        <p>Load any CSV and get summary statistics, missing-value checks and charts (histogram, bar, KDE, scatter) in one run.</p>
+        <div class="tags mono"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Seaborn</span><span>Matplotlib</span></div>
+        <a class="lnk" href="https://github.com/Rsuman17/Automated_EDA_system" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>Transaction processing engine</h3>
+        <p>An event-driven backend built for high throughput, with queued ingestion and cached lookups.</p>
+        <div class="tags mono"><span>FastAPI</span><span>Kafka</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div>
+        <a class="lnk" href="https://github.com/Rsuman17/high-thriughout-transaction-processing-engine" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>Number guessing game</h3>
+        <p>A pure-Python game with difficulty levels, attempt limits, score tracking and replay.</p>
+        <div class="tags mono"><span>Python</span></div>
+        <a class="lnk" href="https://github.com/Rsuman17/Number_guessing_game" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="cf">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Your email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="m" required></textarea></label>
+      <button class="btn main" type="submit">Send message</button>
+      <p class="note" id="status" role="status">This opens your email app with the message filled in.</p>
+    </form>
+    <div class="social">
+      <a href="mailto:sr9746973@gmail.com" id="mail">sr9746973@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sumanroydataanalyst" id="li" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Rsuman17" id="gh" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Suman Roy</div></footer>
+
+<script>
+// Edit these four values to update every link on the page.
+var EMAIL="sr9746973@gmail.com", LINKEDIN="https://www.linkedin.com/in/sumanroydataanalyst", GITHUB="https://github.com/Rsuman17", RESUME="https://drive.google.com/file/d/1B7maAI4CKFTb8JbYxvYF85kdbrGzDfPo/view?usp=drive_link";
+document.getElementById("mail").href="mailto:"+EMAIL;
+document.getElementById("mail").textContent=EMAIL;
+document.getElementById("li").href=LINKEDIN;
+document.getElementById("gh").href=GITHUB;
+document.getElementById("resume").href=RESUME;
+
+document.getElementById("cf").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var f=ev.target;
+  var body=f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")";
+  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Portfolio message from "+f.n.value)+"&body="+encodeURIComponent(body);
+  document.getElementById("status").textContent="Opening your email app. If nothing opens, write to "+EMAIL+".";
+});
+
+var root=document.documentElement;
+try{var t=localStorage.getItem("theme");if(t)root.setAttribute("data-theme",t);}catch(e){}
+document.getElementById("theme").addEventListener("click",function(){
+  var next=root.getAttribute("data-theme")==="light"?"dark":"light";
+  root.setAttribute("data-theme",next);
+  try{localStorage.setItem("theme",next);}catch(e){}
+});
+</script>
+</body>
+</html>
